@@ -75,21 +75,21 @@
       "height": 1688
     }
   },
-  "nexusbpo": {
-    "url": "https://nexusbpo.net/",
-    "capturedAt": "2026-10-04",
+  "pupitre": {
+    "url": "https://holapupitre.com.mx/",
+    "capturedAt": "2026-12-12",
     "desktop": {
-      "src": "/previews/nexusbpo-desktop.webp",
+      "src": "/previews/pupitre-desktop.webp",
       "width": 1440,
       "height": 900
     },
     "scroll": {
-      "src": "/previews/nexusbpo-scroll.webp",
+      "src": "/previews/pupitre-scroll.webp",
       "width": 1080,
       "height": 2025
     },
     "mobile": {
-      "src": "/previews/nexusbpo-mobile.webp",
+      "src": "/previews/pupitre-mobile.webp",
       "width": 780,
       "height": 1688
     }

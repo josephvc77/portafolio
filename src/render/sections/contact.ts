@@ -1,4 +1,4 @@
-import { PROFILE, UI } from '../../content';
+import { PROFILE, SERVICES, UI } from '../../content';
 import type { RenderContext } from '../context';
 import { html } from '../html';
 import { icon } from '../icons';
@@ -32,7 +32,6 @@ export function renderContact(ctx: RenderContext) {
             <ul class="contact__links" role="list" data-reveal="fade-up">
               <li><a class="link" href="${PROFILE.social.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon('arrow-up-right')}<span class="sr-only">${ctx.t(UI.opensInNewTab)}</span></a></li>
               <li><a class="link" href="${PROFILE.social.github}" target="_blank" rel="noopener noreferrer">GitHub ${icon('arrow-up-right')}<span class="sr-only">${ctx.t(UI.opensInNewTab)}</span></a></li>
-              <li><a class="link" href="${PROFILE.cv}" download>${ctx.t(UI.downloadCv)} ${icon('download')}</a></li>
             </ul>
           </div>
 
@@ -51,6 +50,13 @@ export function renderContact(ctx: RenderContext) {
             <div class="field">
               <label class="field__label" for="contact-email">${ctx.t(f.email)}</label>
               <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact-service">${ctx.t(f.service)}</label>
+              <select class="field__input" id="contact-service" name="service" required>
+                <option value="">${ctx.t(f.servicePick)}</option>
+                ${SERVICES.map((service) => html`<option value="${service.title.es}">${ctx.t(service.title)}</option>`)}
+              </select>
             </div>
             <div class="field">
               <label class="field__label" for="contact-message">${ctx.t(f.message)}</label>

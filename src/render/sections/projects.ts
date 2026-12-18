@@ -137,11 +137,12 @@ const projectCard = (ctx: RenderContext, project: Project, index: number) => htm
   </article>
 `;
 
-const group = (ctx: RenderContext, kind: ProjectKind, label: string) => {
+const group = (ctx: RenderContext, kind: ProjectKind, label: string, note = '') => {
   const items = PROJECTS.filter((p) => p.kind === kind);
   return html`
     <section class="projects__group" aria-labelledby="projects-${kind}">
       <h3 class="t-label projects__group-title" id="projects-${kind}">${label}</h3>
+      ${note ? html`<p class="projects__group-note t-muted">${note}</p>` : ''}
       <div class="projects__list">${items.map((project, i) => projectCard(ctx, project, i))}</div>
     </section>
   `;
@@ -152,8 +153,8 @@ export function renderProjects(ctx: RenderContext) {
     <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="container">
         ${sectionHead(ctx, 'projects')}
-        ${group(ctx, 'professional', ctx.t(UI.professionalWork))}
         ${group(ctx, 'product', ctx.t(UI.ownProducts))}
+        ${group(ctx, 'professional', ctx.t(UI.professionalWork), ctx.t(UI.professionalNote))}
       </div>
     </section>
   `;

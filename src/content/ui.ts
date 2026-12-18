@@ -1,76 +1,90 @@
 import type { L10n } from './types';
 
-export type SectionId = 'about' | 'stack' | 'experience' | 'projects' | 'principles' | 'contact';
+export type SectionId = 'services' | 'process' | 'projects' | 'stack' | 'experience' | 'about' | 'principles' | 'contact';
 
-export const SECTIONS: readonly { id: SectionId; nav: L10n; eyebrow: L10n; title: L10n }[] = [
+/** Page order: the index shown in each section header comes from here. */
+export const SECTIONS: readonly { id: SectionId; nav: L10n; eyebrow: L10n; title: L10n; hideFromNav?: boolean }[] = [
   {
-    id: 'about',
-    nav: { es: 'Perfil', en: 'Profile' },
-    eyebrow: { es: 'Perfil', en: 'Profile' },
-    title: { es: 'Ingeniería frontend para sistemas que no pueden fallar.', en: 'Frontend engineering for systems that can’t afford to fail.' },
+    id: 'services',
+    nav: { es: 'Servicios', en: 'Services' },
+    eyebrow: { es: 'Servicios', en: 'Services' },
+    title: { es: 'Lo que construimos para tu negocio.', en: 'What we build for your business.' },
+  },
+  {
+    id: 'process',
+    nav: { es: 'Proceso', en: 'Process' },
+    eyebrow: { es: 'De la idea a producción', en: 'From idea to production' },
+    title: { es: 'Tu proyecto toma forma.', en: 'Your project takes shape.' },
+  },
+  {
+    id: 'projects',
+    nav: { es: 'Proyectos', en: 'Work' },
+    eyebrow: { es: 'Proyectos', en: 'Work' },
+    title: { es: 'Trabajo real que puedes visitar.', en: 'Real work you can visit.' },
   },
   {
     id: 'stack',
-    nav: { es: 'Stack', en: 'Stack' },
-    eyebrow: { es: 'Stack tecnológico', en: 'Tech stack' },
+    nav: { es: 'Tecnología', en: 'Tech' },
+    eyebrow: { es: 'Tecnología', en: 'Technology' },
     title: { es: 'Un ecosistema, no una lista de logos.', en: 'An ecosystem, not a wall of logos.' },
   },
   {
     id: 'experience',
-    nav: { es: 'Experiencia', en: 'Experience' },
-    eyebrow: { es: 'Trayectoria', en: 'Experience' },
-    title: { es: 'Sistemas institucionales en producción.', en: 'Institutional systems in production.' },
+    nav: { es: 'Trayectoria', en: 'Background' },
+    eyebrow: { es: 'Trayectoria del fundador', en: 'Founder background' },
+    title: { es: 'La experiencia detrás de nexusBPO.', en: 'The experience behind nexusBPO.' },
+    hideFromNav: true,
   },
   {
-    id: 'projects',
-    nav: { es: 'Proyectos', en: 'Projects' },
-    eyebrow: { es: 'Proyectos', en: 'Projects' },
-    title: { es: 'Trabajo real, usuarios reales.', en: 'Real work, real users.' },
+    id: 'about',
+    nav: { es: 'Nosotros', en: 'About' },
+    eyebrow: { es: 'Nosotros', en: 'About us' },
+    title: { es: 'Un estudio que entrega el producto completo.', en: 'A studio that ships the whole product.' },
   },
   {
     id: 'principles',
-    nav: { es: 'Cómo trabajo', en: 'How I work' },
-    eyebrow: { es: 'Más allá del código', en: 'Beyond the code' },
-    title: { es: 'Cómo trabajo con equipos.', en: 'How I work with teams.' },
+    nav: { es: 'Método', en: 'Method' },
+    eyebrow: { es: 'Cómo trabajamos', en: 'How we work' },
+    title: { es: 'Claridad de principio a fin.', en: 'Clarity from start to finish.' },
+    hideFromNav: true,
   },
   {
     id: 'contact',
     nav: { es: 'Contacto', en: 'Contact' },
-    eyebrow: { es: 'Contacto', en: 'Contact' },
-    title: { es: 'Construyamos algo sólido.', en: 'Let’s build something solid.' },
+    eyebrow: { es: 'Cotiza', en: 'Get a quote' },
+    title: { es: 'Cuéntanos tu proyecto.', en: 'Tell us about your project.' },
   },
 ];
 
 export const UI = {
+  studio: { es: 'Estudio de desarrollo', en: 'Development studio' },
+  headline: { es: 'Software que hace', en: 'Software that helps your' },
+  headlineAccent: { es: 'crecer tu negocio.', en: 'business grow.' },
+  inProduction: { es: 'En producción', en: 'In production' },
   skipLink: { es: 'Saltar al contenido', en: 'Skip to content' },
   primaryNav: { es: 'Navegación principal', en: 'Primary navigation' },
   openMenu: { es: 'Abrir menú', en: 'Open menu' },
   closeMenu: { es: 'Cerrar menú', en: 'Close menu' },
   themeToggle: { es: 'Cambiar tema claro/oscuro', en: 'Toggle light/dark theme' },
   switchLanguage: { es: 'Read in English', en: 'Leer en español' },
-  hire: { es: 'Contratar', en: 'Hire me' },
+  hire: { es: 'Cotizar', en: 'Get a quote' },
 
   ctaProjects: { es: 'Ver proyectos', en: 'View projects' },
-  ctaExperience: { es: 'Experiencia', en: 'Experience' },
-  ctaContact: { es: 'Contactarme', en: 'Contact me' },
-  downloadCv: { es: 'Descargar CV (PDF)', en: 'Download CV (PDF)' },
-  availability: { es: 'Disponible para nuevos proyectos', en: 'Available for new work' },
+  ctaContact: { es: 'Cotizar mi proyecto', en: 'Get a quote' },
+  availability: { es: 'Aceptando nuevos proyectos', en: 'Taking on new projects' },
 
-  education: { es: 'Formación', en: 'Education' },
+  education: { es: 'Formación del fundador', en: 'Founder education' },
   usedIn: { es: 'Usado en', en: 'Used in' },
   worksWith: { es: 'Funciona con', en: 'Works with' },
   projectsInRole: { es: 'Proyectos en este rol', en: 'Projects in this role' },
-  stackIntro: {
-    es: 'Selecciona una tecnología para ver dónde la he usado y con qué se conecta.',
-    en: 'Select a technology to see where I’ve used it and what it connects to.',
-  },
+  stackIntro: { es: 'Selecciona una tecnología para ver dónde la hemos usado y con qué se conecta.', en: 'Select a technology to see where we’ve used it and what it connects to.' },
   stackHint: {
     es: 'Usa las flechas para moverte entre tecnologías, Enter para seleccionar y Escape para limpiar.',
     en: 'Use the arrow keys to move between technologies, Enter to select and Escape to clear.',
   },
   stackTechnologies: { es: 'Tecnologías', en: 'Technologies' },
   stackSummary: { es: '{count} tecnologías en {groups} dominios', en: '{count} technologies across {groups} domains' },
-  stackNotUsed: { es: 'Parte de mi stack de trabajo.', en: 'Part of my working stack.' },
+  stackNotUsed: { es: 'Parte de nuestro stack de trabajo.', en: 'Part of our working stack.' },
   clearSelection: { es: 'Limpiar selección', en: 'Clear selection' },
   role: { es: 'Rol', en: 'Role' },
   context: { es: 'Contexto', en: 'Context' },
@@ -80,29 +94,32 @@ export const UI = {
   stack: { es: 'Stack', en: 'Stack' },
   impact: { es: 'Impacto', en: 'Impact' },
   architecture: { es: 'Arquitectura', en: 'Architecture' },
-  professionalWork: { es: 'Trabajo profesional', en: 'Professional work' },
-  ownProducts: { es: 'Productos y proyectos propios', en: 'Products & own work' },
+  professionalWork: { es: 'Proyectos de gran escala en la trayectoria del fundador', en: 'Large-scale work from our founder’s background' },
+  professionalNote: {
+    es: 'Realizados por Joseph Valencia como parte de los equipos de la SEP e IA Interactive, antes de nexusBPO. No son clientes de la empresa.',
+    en: 'Delivered by Joseph Valencia as part of teams at SEP and IA Interactive, before nexusBPO. They are not clients of the company.',
+  },
+  ownProducts: { es: 'Productos y webs que hemos creado', en: 'Products and websites we’ve built' },
   viewLive: { es: 'Ver {name} en vivo', en: 'View {name} live' },
   opensInNewTab: { es: '(abre en una pestaña nueva)', en: '(opens in a new tab)' },
   watchTrailer: { es: 'Ver tráiler', en: 'Watch trailer' },
   gameplayOf: { es: 'Gameplay de {name}', en: '{name} gameplay' },
 
-  contactLede: {
-    es: 'Disponible para roles de liderazgo frontend, consultoría de arquitectura y rendimiento, o posiciones clave en equipos nacionales e internacionales.',
-    en: 'Available for frontend leadership roles, architecture and performance consulting, or key positions on national and international teams.',
-  },
+  contactLede: { es: 'Escríbenos qué necesitas y te respondemos con los siguientes pasos. Cotizar no te compromete a nada.', en: 'Tell us what you need and we’ll reply with next steps. A quote carries no commitment.' },
   copyEmail: { es: 'Copiar correo', en: 'Copy email' },
   copied: { es: 'Correo copiado', en: 'Email copied' },
   copyFailed: { es: 'No se pudo copiar', en: 'Couldn’t copy' },
   form: {
     name: { es: 'Nombre', en: 'Name' },
     email: { es: 'Correo electrónico', en: 'Email' },
+    service: { es: '¿Qué necesitas?', en: 'What do you need?' },
+    servicePick: { es: 'Elige una opción', en: 'Choose one' },
     message: { es: 'Mensaje', en: 'Message' },
-    messageHint: { es: 'Cuéntame brevemente sobre tu proyecto o rol.', en: 'Briefly tell me about your project or role.' },
+    messageHint: { es: 'Cuéntanos brevemente sobre tu negocio y tu idea.', en: 'Briefly tell us about your business and idea.' },
     submit: { es: 'Enviar mensaje', en: 'Send message' },
     sending: { es: 'Enviando…', en: 'Sending…' },
-    success: { es: 'Mensaje enviado. Te responderé pronto.', en: 'Message sent. I’ll get back to you soon.' },
-    error: { es: 'No se pudo enviar. Escríbeme directamente por correo.', en: 'Couldn’t send. Please email me directly.' },
+    success: { es: 'Mensaje enviado. Te responderemos pronto.', en: 'Message sent. We’ll get back to you soon.' },
+    error: { es: 'No se pudo enviar. Escríbenos directamente por correo.', en: 'Couldn’t send. Please email us directly.' },
     honeypot: { es: 'No llenes este campo', en: 'Don’t fill this out' },
   },
   footer: {
@@ -113,11 +130,11 @@ export const UI = {
 
 export const SEO = {
   title: {
-    es: 'Joseph Valencia Cisneros — Frontend Engineer · Angular · TypeScript',
-    en: 'Joseph Valencia Cisneros — Frontend Engineer · Angular · TypeScript',
+    es: 'nexusBPO — Páginas web, plataformas y apps a la medida',
+    en: 'nexusBPO — Custom websites, platforms and apps',
   },
   description: {
-    es: 'Frontend Engineer especializado en Angular y TypeScript. Sistemas institucionales a gran escala (NEN, RNP), accesibilidad WCAG y rendimiento web. Creador de nexusBPO.',
-    en: 'Frontend Engineer specializing in Angular and TypeScript. Large-scale institutional systems (NEN, RNP), WCAG accessibility and web performance. Creator of nexusBPO.',
+    es: 'Estudio de desarrollo full stack: páginas web, tiendas en línea, sistemas y apps con Angular, React y NestJS. Conoce Pupitre y nuestros proyectos.',
+    en: 'Full-stack development studio: websites, online stores, systems and apps with Angular, React and NestJS. See Pupitre and our work.',
   },
 } satisfies Record<string, L10n>;
