@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://joseph-valencia-frontend.netlify.app/sitemap.xml
+Sitemap: https://nexusbpo.net/sitemap.xml

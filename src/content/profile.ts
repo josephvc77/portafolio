@@ -1,6 +1,6 @@
 import type { L10n, Metric } from './types';
 
-export const SITE_URL = 'https://joseph-valencia-frontend.netlify.app';
+export const SITE_URL = 'https://nexusbpo.net';
 
 export const PROFILE = {
   /** Founder. */
