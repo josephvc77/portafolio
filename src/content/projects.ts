@@ -6,6 +6,32 @@ import type { Project } from './types';
  */
 export const PROJECTS: readonly Project[] = [
   {
+    id: 'pupitre',
+    preview: { url: 'https://holapupitre.com.mx/' },
+    kind: 'product',
+    name: 'Pupitre',
+    tagline: { es: 'Plataforma de gestión escolar (SaaS)', en: 'School management platform (SaaS)' },
+    role: { es: 'Producto, desarrollo full stack e infraestructura', en: 'Product, full-stack development and infrastructure' },
+    context: { es: 'Producto propio · en producción', en: 'Own product · in production' },
+    summary: {
+      es: 'Sistema que las escuelas contratan como servicio para administrar su operación académica. Cada escuela tiene sus datos separados y su propia identidad visual.',
+      en: 'A system schools subscribe to in order to run their academic operation. Each school gets isolated data and its own visual identity.',
+    },
+    highlights: [
+      { es: 'Calificaciones, asistencia, horarios e inscripciones.', en: 'Grades, attendance, timetables and enrollment.' },
+      { es: 'Portales para alumnos, docentes y familias.', en: 'Portals for students, teachers and families.' },
+      { es: 'Constancias verificables con código QR y verificación en dos pasos.', en: 'QR-verifiable certificates and two-factor authentication.' },
+    ],
+    tech: ['angular', 'typescript', 'nestjs', 'prisma', 'postgresql', 'redis', 'docker', 'linux'],
+    architecture: [
+      { label: { es: 'Escuelas, docentes y familias', en: 'Schools, teachers and families' }, tech: [] },
+      { label: { es: 'Frontend Angular', en: 'Angular frontend' }, tech: ['angular', 'typescript'] },
+      { label: { es: 'API NestJS multiempresa', en: 'Multi-tenant NestJS API' }, tech: ['nestjs', 'prisma'] },
+      { label: { es: 'Datos', en: 'Data' }, tech: ['postgresql', 'redis'] },
+    ],
+    links: [{ label: { es: 'Visitar Pupitre', en: 'Visit Pupitre' }, href: 'https://holapupitre.com.mx/', external: true }],
+  },
+  {
     id: 'nen',
     kind: 'professional',
     name: 'NEN',
@@ -153,22 +179,6 @@ export const PROJECTS: readonly Project[] = [
     ],
     tech: ['angular', 'typescript', 'threejs', 'responsive'],
     links: [{ label: { es: 'Visitar sitio', en: 'Visit site' }, href: 'https://coffeklen.netlify.app/', external: true }],
-  },
-  {
-    id: 'nexusbpo',
-    preview: { url: 'https://nexusbpo.net/' },
-    kind: 'product',
-    name: 'nexusBPO',
-    tagline: { es: 'Gestión de instalaciones', en: 'Facilities management' },
-    role: { es: 'Creador y fundador', en: 'Creator & founder' },
-    context: { es: 'Producto propio', en: 'Own product' },
-    summary: {
-      es: 'Plataforma empresarial para Business Process Outsourcing: administración centralizada, mantenimiento correctivo y preventivo, y georreferenciación de activos e infraestructura corporativa.',
-      en: 'Enterprise platform for Business Process Outsourcing: centralized administration, corrective and preventive maintenance, and geolocation of corporate assets and infrastructure.',
-    },
-    highlights: [],
-    tech: ['angular', 'typescript', 'leaflet', 'rest-api'],
-    links: [{ label: { es: 'Visitar app', en: 'Visit app' }, href: 'https://nexusbpo.net/', external: true }],
   },
   {
     id: 'echobound',

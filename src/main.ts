@@ -65,10 +65,23 @@ if (stackStage && caps.tier !== 'off') {
     ),
   );
 }
+let processScene: { freeze(): void } | null = null;
+const processStage = $('[data-scene="process"]');
+if (processStage && caps.tier !== 'off') {
+  whenLoadedAndIdle(() =>
+    whenNear(processStage, () =>
+      import('./three/process').then(({ mountProcess }) => {
+        processScene = mountProcess(processStage, caps);
+      }),
+    ),
+  );
+}
+
 // Reduced motion switched on mid-visit: tear motion down in place, keep 3D as a still frame.
 onReducedMotionChange((reduced) => {
   if (!reduced) return;
   heroScene?.freeze();
   stackScene?.freeze();
+  processScene?.freeze();
   import('./motion').then(({ disableMotion }) => disableMotion());
 });

@@ -1,28 +1,20 @@
 import type { L10n, Metric } from './types';
 
-export const SITE_URL = 'https://joseph-valencia-frontend.netlify.app';
+export const SITE_URL = 'https://nexusbpo.net';
 
 export const PROFILE = {
+  /** Founder. */
   name: 'Joseph Valencia Cisneros',
-  shortName: 'JVC',
   email: 'noskedev@gmail.com',
-  cv: '/CV_Joseph_Valencia_Cisneros.pdf',
   social: {
     github: 'https://github.com/josephvc77',
     linkedin: 'https://www.linkedin.com/in/joseph-valencia-cisneros/',
   },
   company: { name: 'nexusBPO', url: 'https://nexusbpo.net/' },
 
-  /** Identity as stated by the owner: no inflated titles. */
-  roles: [
-    { es: 'Frontend Engineer', en: 'Frontend Engineer' },
-    { es: 'Angular Developer', en: 'Angular Developer' },
-    { es: 'Especialista en TypeScript', en: 'TypeScript Specialist' },
-  ] satisfies L10n[],
-
   pitch: {
-    es: 'Construyo aplicaciones web escalables, accesibles y visualmente cuidadas — desde sistemas institucionales con decenas de miles de usuarios hasta experiencias interactivas.',
-    en: 'I build scalable, accessible and visually refined web applications — from institutional systems serving tens of thousands of users to interactive experiences.',
+    es: 'Diseñamos y desarrollamos páginas web, plataformas y apps a la medida. Del primer boceto al servidor en producción.',
+    en: 'We design and build custom websites, platforms and apps. From the first sketch to the production server.',
   } satisfies L10n,
 
   location: { es: 'México · Nayarit / CDMX / Morelia', en: 'Mexico · Nayarit / Mexico City / Morelia' } satisfies L10n,
@@ -30,24 +22,24 @@ export const PROFILE = {
 
   about: [
     {
-      es: 'Desarrollo frontend de punta a punta: defino estándares de arquitectura y buenas prácticas, hago code reviews y coordino de cerca con equipos backend, QA y stakeholders.',
-      en: 'I own frontend development end to end: I set architecture standards and best practices, run code reviews and work closely with backend, QA and stakeholders.',
+      es: 'nexusBPO es un estudio de desarrollo fundado por Joseph Valencia Cisneros. Construimos el producto completo: diseño, frontend, backend, base de datos e infraestructura.',
+      en: 'nexusBPO is a development studio founded by Joseph Valencia Cisneros. We build the whole product: design, frontend, backend, database and infrastructure.',
     },
     {
-      es: 'He trabajado bajo presión en proyectos gubernamentales y empresariales con fechas estrictas y alto impacto operativo a nivel nacional.',
-      en: 'I’ve shipped government and enterprise projects under strict deadlines and with nationwide operational impact.',
+      es: 'Nuestro fundador trae experiencia en sistemas institucionales de alcance nacional, con fechas estrictas y decenas de miles de usuarios.',
+      en: 'Our founder brings experience from nationwide institutional systems with strict deadlines and tens of thousands of users.',
     },
     {
-      es: 'Mi enfoque combina comunicación clara, pensamiento analítico para resolver problemas complejos y un compromiso constante con el rendimiento y la accesibilidad (WCAG).',
-      en: 'My approach combines clear communication, analytical problem solving and a constant focus on performance and accessibility (WCAG).',
+      es: 'Trabajamos con comunicación clara, alcance por escrito y atención al rendimiento y la accesibilidad desde el primer día.',
+      en: 'We work with clear communication, written scope, and attention to performance and accessibility from day one.',
     },
   ] satisfies L10n[],
 
   stats: [
-    { value: '4+', label: { es: 'años de experiencia profesional', en: 'years of professional experience' } },
-    { value: '50,000+', label: { es: 'usuarios en NEN', en: 'users on NEN' } },
-    { value: '80+', label: { es: 'componentes Angular en NEN', en: 'Angular components on NEN' } },
-    { value: 'B1/B2', label: { es: 'inglés técnico', en: 'technical English' } },
+    { value: '4+', label: { es: 'años de experiencia del fundador', en: 'years of founder experience' } },
+    { value: '50,000+', label: { es: 'usuarios en NEN, sistema con frontend liderado por nuestro fundador', en: 'users on NEN, where our founder led the frontend' } },
+    { value: '80+', label: { es: 'componentes Angular en ese sistema', en: 'Angular components in that system' } },
+    { value: '2', label: { es: 'idiomas: español e inglés técnico', en: 'languages: Spanish and technical English' } },
   ] satisfies Metric[],
 
   education: [
@@ -66,48 +58,48 @@ export const PROFILE = {
     },
   ] satisfies { period: string; degree: L10n; school: string }[],
 
-  /** "How I work" — from the original Leadership section. */
+  /** How the studio works with clients. */
   principles: [
     {
-      title: { es: 'Code reviews constructivos', en: 'Constructive code reviews' },
+      title: { es: 'Alcance por escrito', en: 'Written scope' },
       body: {
-        es: 'Estándares de Clean Code y legibilidad mediante revisiones orientadas al crecimiento del equipo.',
-        en: 'Clean-code and readability standards through reviews aimed at growing the team.',
+        es: 'Qué incluye, cuánto cuesta y cuándo se entrega, antes de empezar.',
+        en: 'What is included, what it costs and when it ships, before we start.',
       },
     },
     {
-      title: { es: 'Liderazgo técnico', en: 'Technical leadership' },
+      title: { es: 'Avances que puedes probar', en: 'Progress you can try' },
       body: {
-        es: 'Acompañamiento a desarrolladores junior y mid-level, y definición de arquitecturas frontend modulares.',
-        en: 'Mentoring junior and mid-level developers and defining modular frontend architectures.',
+        es: 'Ves el proyecto funcionando en cada etapa y opinas a tiempo.',
+        en: 'You see the project working at every stage and weigh in early.',
       },
     },
     {
-      title: { es: 'Trabajo bajo presión', en: 'Composure under pressure' },
+      title: { es: 'Comunicación sin tecnicismos', en: 'Plain-language updates' },
       body: {
-        es: 'Decisiones críticas con serenidad en entornos de alta visibilidad y fechas estrictas.',
-        en: 'Calm, critical decisions in high-visibility environments with strict deadlines.',
+        es: 'Te explicamos las decisiones y lo que implican para tu negocio.',
+        en: 'We explain each decision and what it means for your business.',
       },
     },
     {
-      title: { es: 'Comunicación efectiva', en: 'Effective communication' },
+      title: { es: 'Código mantenible', en: 'Maintainable code' },
       body: {
-        es: 'Puente entre perfiles técnicos (backend, QA) y no técnicos (stakeholders funcionales).',
-        en: 'A bridge between technical (backend, QA) and non-technical (functional stakeholder) profiles.',
+        es: 'Arquitectura modular y revisiones para que el sistema pueda crecer.',
+        en: 'Modular architecture and code review so the system can grow.',
       },
     },
     {
-      title: { es: 'Pensamiento analítico', en: 'Analytical thinking' },
+      title: { es: 'Seguridad y respaldos', en: 'Security and backups' },
       body: {
-        es: 'Descomponer problemas complejos en soluciones viables, limpias y mantenibles.',
-        en: 'Breaking complex problems into viable, clean and maintainable solutions.',
+        es: 'Permisos, validaciones y copias de seguridad como parte del proyecto.',
+        en: 'Permissions, validation and backups as part of the project.',
       },
     },
     {
-      title: { es: 'Enfoque a resultados', en: 'Results-driven' },
+      title: { es: 'Acompañamiento', en: 'Ongoing support' },
       body: {
-        es: 'Organización autónoma con Scrum y Kanban, priorizando valor de negocio y estabilidad en producción.',
-        en: 'Self-organized with Scrum and Kanban, prioritizing business value and production stability.',
+        es: 'Publicar no es el final: monitoreamos, corregimos y mejoramos.',
+        en: 'Shipping is not the end: we monitor, fix and improve.',
       },
     },
   ] satisfies { title: L10n; body: L10n }[],

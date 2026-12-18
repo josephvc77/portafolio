@@ -4,7 +4,7 @@ import { html } from '../html';
 import { icon } from '../icons';
 
 export function renderHeader(ctx: RenderContext) {
-  const navLinks = SECTIONS.filter((s) => s.id !== 'contact');
+  const navLinks = SECTIONS.filter((s) => s.id !== 'contact' && !s.hideFromNav);
   const langLabel = ctx.otherLocale.toUpperCase();
 
   const links = (className: string) =>
@@ -15,9 +15,9 @@ export function renderHeader(ctx: RenderContext) {
 
     <header class="site-header" data-header>
       <div class="site-header__bar glass glass--pill">
-        <a class="site-header__brand" href="#top" aria-label="${PROFILE.name}">
+        <a class="site-header__brand" href="#top" aria-label="${PROFILE.company.name}">
           <span class="brand-mark" aria-hidden="true"></span>
-          <span class="t-mono">${PROFILE.shortName}</span>
+          <span class="t-mono">${PROFILE.company.name}</span>
         </a>
 
         <nav class="site-nav" aria-label="${ctx.t(UI.primaryNav)}">

@@ -30,6 +30,7 @@ const TECH = [
   { id: 'oauth2', label: 'OAuth2', group: 'backend', related: ['rest-api', 'jwt'] },
   { id: 'nodejs', label: 'Node.js', group: 'backend', related: ['express', 'typescript'] },
   { id: 'express', label: 'Express', group: 'backend', related: ['nodejs', 'rest-api'] },
+  { id: 'nestjs', label: 'NestJS', group: 'backend', related: ['nodejs', 'typescript', 'prisma'] },
   { id: 'python', label: 'Python', group: 'backend', related: ['django'] },
   { id: 'django', label: 'Django', group: 'backend', related: ['python', 'postgresql', 'rest-api'] },
   { id: 'java', label: 'Java', group: 'backend', related: ['spring-boot', 'oracle'] },
@@ -44,6 +45,7 @@ const TECH = [
   { id: 'sql-server', label: 'SQL Server', group: 'data', related: ['sql'] },
   { id: 'mysql', label: 'MySQL', group: 'data', related: ['sql'] },
   { id: 'mongodb', label: 'MongoDB', group: 'data', related: ['nodejs'] },
+  { id: 'redis', label: 'Redis', group: 'data', related: ['nestjs', 'docker'] },
   { id: 'prisma', label: 'Prisma', group: 'data', related: ['postgresql', 'typescript'] },
 
   // DevOps & tooling

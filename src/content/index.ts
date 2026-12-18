@@ -6,6 +6,7 @@ export * from './types';
 export * from './stack';
 export * from './profile';
 export * from './ui';
+export * from './services';
 export { EXPERIENCE, PROJECTS };
 
 /**

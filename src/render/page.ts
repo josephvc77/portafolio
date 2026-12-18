@@ -8,6 +8,8 @@ import { renderExperience } from './sections/experience';
 import { renderHeader } from './sections/header';
 import { renderHero } from './sections/hero';
 import { renderPrinciples } from './sections/principles';
+import { renderProcess } from './sections/process';
+import { renderServices } from './sections/services';
 import { renderProjects } from './sections/projects';
 import { renderStack } from './sections/stack';
 
@@ -26,16 +28,18 @@ export function renderPage(locale: Locale): RenderedPage {
     ${renderHeader(ctx)}
     <main id="main" tabindex="-1">
       ${renderHero(ctx)}
-      ${renderAbout(ctx)}
+      ${renderServices(ctx)}
+      ${renderProcess(ctx)}
+      ${renderProjects(ctx)}
       ${renderStack(ctx)}
       ${renderExperience(ctx)}
-      ${renderProjects(ctx)}
+      ${renderAbout(ctx)}
       ${renderPrinciples(ctx)}
       ${renderContact(ctx)}
     </main>
     <footer class="site-footer">
       <div class="container site-footer__inner t-mono">
-        <span>© ${new Date().getFullYear()} ${PROFILE.name}</span>
+        <span>© ${new Date().getFullYear()} ${PROFILE.company.name}</span>
         <span class="t-muted">${ctx.t(UI.footer)}</span>
       </div>
     </footer>

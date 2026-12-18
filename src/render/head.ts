@@ -8,32 +8,30 @@ const OG_LOCALE = { es: 'es_MX', en: 'en_US' } as const;
 const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}})();`;
 
 function structuredData(ctx: RenderContext): Raw {
-  const personId = `${SITE_URL}/#person`;
+  const orgId = `${SITE_URL}/#organization`;
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Person',
-        '@id': personId,
-        name: PROFILE.name,
-        jobTitle: PROFILE.roles.map((role) => ctx.t(role)).join(' · '),
+        '@type': 'ProfessionalService',
+        '@id': orgId,
+        name: PROFILE.company.name,
+        description: ctx.t(SEO.description),
         email: `mailto:${PROFILE.email}`,
         url: SITE_URL,
-        sameAs: Object.values(PROFILE.social),
-        worksFor: { '@type': 'Organization', name: PROFILE.company.name, url: PROFILE.company.url },
+        areaServed: 'MX',
+        founder: { '@type': 'Person', name: PROFILE.name, sameAs: Object.values(PROFILE.social) },
         knowsAbout: TECH_LIST.map((tech) => ctx.t(tech.label)),
         knowsLanguage: ['es', 'en'],
-        alumniOf: { '@type': 'CollegeOrUniversity', name: PROFILE.education[0].school },
       },
       {
-        '@type': 'ProfilePage',
+        '@type': 'WebPage',
         '@id': `${ctx.urlFor(ctx.locale)}#page`,
         url: ctx.urlFor(ctx.locale),
         inLanguage: ctx.locale,
         name: ctx.t(SEO.title),
-        description: ctx.t(SEO.description),
-        mainEntity: { '@id': personId },
-        hasPart: PROJECTS.map((project) => ({
+        about: { '@id': orgId },
+        hasPart: PROJECTS.filter((project) => project.kind === 'product').map((project) => ({
           '@type': 'CreativeWork',
           name: ctx.t(project.name),
           description: ctx.t(project.summary),
@@ -51,7 +49,7 @@ export function renderHead(ctx: RenderContext): Raw {
   return html`
     <title>${ctx.t(SEO.title)}</title>
     <meta name="description" content="${ctx.t(SEO.description)}" />
-    <meta name="author" content="${PROFILE.name}" />
+    <meta name="author" content="${PROFILE.company.name}" />
     <meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
     <link rel="canonical" href="${url}" />

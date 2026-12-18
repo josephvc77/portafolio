@@ -1213,3 +1213,131 @@
   justify-content: space-between;
   gap: var(--space-3);
 }
+
+/* ---- Studio: hero accent ----------------------------------------------- */
+.hero__role-line {
+  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.hero__accent {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.projects__group-note {
+  max-width: var(--measure);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+/* ---- Services: an index, not a card wall ------------------------------- */
+.services__list {
+  border-top: var(--hairline);
+}
+
+.service {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-6) var(--space-3);
+  border-bottom: var(--hairline);
+}
+
+.service::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--color-accent-soft), transparent 70%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.service:hover::before {
+  transform: scaleX(1);
+}
+
+.service__index,
+.service__tech {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+@media (min-width: 64em) {
+  .service {
+    grid-template-columns: 3rem minmax(0, 1.1fr) minmax(0, 1.2fr) 14rem;
+    align-items: baseline;
+  }
+
+  .service__tech {
+    text-align: right;
+  }
+}
+
+/* ---- Process: sticky particle stage behind scroll steps ---------------- */
+.process {
+  padding-bottom: 0;
+}
+
+.process__story {
+  position: relative;
+  isolation: isolate;
+}
+
+.process__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.process__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(60% 55% at 70% 50%, var(--color-accent-soft), transparent 70%);
+}
+
+.process__step {
+  display: flex;
+  align-items: center;
+  min-height: 90svh;
+}
+
+.process__card {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 26rem;
+  padding: var(--space-6);
+}
+
+.process__index {
+  color: var(--color-accent);
+}
+
+/* Narrow: the shape sits above, the card below it. */
+@media (max-width: 63.99em) {
+  .process__step {
+    align-items: flex-end;
+    padding-bottom: var(--space-7);
+  }
+}
+
+/* Without WebGL there is nothing to scroll past: plain list. */
+[data-quality='off'] .process__backdrop {
+  display: none;
+}
+
+[data-quality='off'] .process__step {
+  min-height: 0;
+  padding-block: var(--space-4);
+}
+
+.process__steps.container {
+  padding-inline: var(--gutter);
+}
