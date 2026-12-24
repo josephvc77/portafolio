@@ -61,9 +61,7 @@ export function renderHead(ctx: RenderContext, meta: PageMeta): Raw {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin />
 
     <script>${raw(BOOT_SCRIPT)}</script>
     <script type="application/ld+json">${jsonLd(ctx, meta)}</script>
