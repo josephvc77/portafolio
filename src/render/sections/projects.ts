@@ -7,7 +7,7 @@ import { techTags } from './experience';
 import { sectionHead } from './section-head';
 
 /** Text-first architecture diagram; Phase 7 layers the interactive visual on top of this list. */
-const architecture = (ctx: RenderContext, project: Project) =>
+export const architecture = (ctx: RenderContext, project: Project) =>
   project.architecture?.length
     ? html`
         <figure class="arch">
@@ -32,7 +32,7 @@ const SCREEN_RATIO = 900 / 1440;
  * The whole figure links to the live site. On hover/focus (fine pointers, motion OK)
  * ui/previews.ts swaps in a taller capture and scrolls it inside the frame.
  */
-const preview = (ctx: RenderContext, project: Project) => {
+export const preview = (ctx: RenderContext, project: Project) => {
   const entry = previewFor(project.id);
   if (!entry) return '';
   const name = ctx.t(project.name);

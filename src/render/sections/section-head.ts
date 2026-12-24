@@ -9,7 +9,7 @@ export function sectionHead(ctx: RenderContext, id: SectionId) {
   return html`
     <header class="section-head">
       <p class="section-head__meta t-label" data-reveal="fade">
-        <span class="section-head__index">${String(index + 1).padStart(2, '0')}</span>
+        ${ctx.isHome ? html`<span class="section-head__index">${String(index + 1).padStart(2, '0')}</span>` : ''}
         <span>${ctx.t(section.eyebrow)}</span>
       </p>
       <h2 class="section-head__title t-h2" id="${id}-title" data-reveal="lines">${ctx.t(section.title)}</h2>

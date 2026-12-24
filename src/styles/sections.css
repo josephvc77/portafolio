@@ -1207,6 +1207,36 @@
   font-size: var(--text-xs);
 }
 
+.site-footer__nav {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-5) var(--space-7);
+  font-size: var(--text-sm);
+}
+
+.site-footer__nav ul {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+/* Comfortable touch targets without changing the text rhythm. */
+.site-footer__nav .link {
+  min-height: 2rem;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48em) {
+  .site-footer__nav {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .site-footer__nav > :first-child ul {
+    grid-template-columns: repeat(2, max-content);
+    column-gap: var(--space-8);
+  }
+}
+
 .site-footer__inner {
   display: flex;
   flex-wrap: wrap;
@@ -1259,6 +1289,25 @@
 
 .service:hover::before {
   transform: scaleX(1);
+}
+
+/* The whole row is the target; the link itself stays the title for screen readers. */
+.service__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.service__tech .icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-left: var(--space-2);
+  color: var(--color-accent);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.service:hover .service__tech .icon {
+  transform: translateX(0.3rem);
 }
 
 .service__index,

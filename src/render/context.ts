@@ -1,24 +1,35 @@
 import { LOCALES, SITE_URL, t, type L10n, type Locale } from '../content';
+import { HOME_PATHS, type LocalizedPath } from './paths';
 
 export interface RenderContext {
   locale: Locale;
+  otherLocale: Locale;
+  /** Path of the current page in every locale (drives canonical, hreflang and the language switch). */
+  paths: LocalizedPath;
+  isHome: boolean;
   /** Translate a localized value (or pass a plain string through). */
   t: (value: L10n | string) => string;
-  /** Absolute path of a locale's home page. */
+  /** Path of a locale's home page. */
   pathFor: (locale: Locale) => string;
-  /** Absolute URL of a locale's home page. */
+  /** Absolute URL of the current page in a locale. */
   urlFor: (locale: Locale) => string;
-  otherLocale: Locale;
+  /** Link to a home section: in-page on the home, full path elsewhere. */
+  anchor: (id: string) => string;
 }
 
-const PATHS: Record<Locale, string> = { es: '/', en: '/en/' };
+export const absolute = (path: string): string => `${SITE_URL}${path}`;
 
-export function createContext(locale: Locale): RenderContext {
+/** `hasContact`: most inner pages end with the contact form, so its anchor stays in the page. */
+export function createContext(locale: Locale, paths: LocalizedPath, hasContact = true): RenderContext {
+  const isHome = paths === HOME_PATHS;
   return {
     locale,
-    t: (value) => t(value, locale),
-    pathFor: (target) => PATHS[target],
-    urlFor: (target) => `${SITE_URL}${PATHS[target]}`,
     otherLocale: LOCALES.find((l) => l !== locale)!,
+    paths,
+    isHome,
+    t: (value) => t(value, locale),
+    pathFor: (target) => HOME_PATHS[target],
+    urlFor: (target) => absolute(paths[target]),
+    anchor: (id) => (isHome || (hasContact && id === 'contact') ? `#${id}` : `${HOME_PATHS[locale]}#${id}`),
   };
 }

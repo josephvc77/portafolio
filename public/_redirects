@@ -1,0 +1,17 @@
+# This domain served Pupitre until November 2026. Its old URLs keep pointing to
+# the matching page on holapupitre.com.mx so visitors and Google don't hit a 404.
+/funciones/*    https://holapupitre.com.mx/funciones/:splat    301!
+/escuelas/*     https://holapupitre.com.mx/escuelas/:splat     301!
+/recursos/*     https://holapupitre.com.mx/recursos/:splat     301!
+/plataforma/*   https://holapupitre.com.mx/plataforma/:splat   301!
+/auth/*         https://holapupitre.com.mx/auth/:splat         301!
+/app/*          https://holapupitre.com.mx/app/:splat          301!
+/uploads/*      https://holapupitre.com.mx/uploads/:splat      301!
+
+# Section names people type or guess.
+/servicios      /#services    301
+/en/services    /en/#services 301
+/proyectos      /#projects    301
+/en/work        /en/#projects 301
+/contacto       /#contact     301
+/guias          /blog/        301

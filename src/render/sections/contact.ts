@@ -2,9 +2,11 @@ import { PROFILE, SERVICES, UI } from '../../content';
 import type { RenderContext } from '../context';
 import { html } from '../html';
 import { icon } from '../icons';
+import { PRIVACY_PATHS } from '../paths';
 import { sectionHead } from './section-head';
 
-export function renderContact(ctx: RenderContext) {
+/** `selected` preselects a service, so the lead arrives already labelled. */
+export function renderContact(ctx: RenderContext, selected?: string) {
   const f = UI.form;
   return html`
     <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -41,6 +43,7 @@ export function renderContact(ctx: RenderContext) {
                 data-sending-label="${ctx.t(f.sending)}" data-success-label="${ctx.t(f.success)}" data-error-label="${ctx.t(f.error)}">
             <input type="hidden" name="form-name" value="contact" />
             <input type="hidden" name="locale" value="${ctx.locale}" />
+            <input type="hidden" name="page" value="${ctx.paths[ctx.locale]}" />
             <p class="sr-only"><label>${ctx.t(f.honeypot)} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
             <div class="field">
@@ -55,7 +58,7 @@ export function renderContact(ctx: RenderContext) {
               <label class="field__label" for="contact-service">${ctx.t(f.service)}</label>
               <select class="field__input" id="contact-service" name="service" required>
                 <option value="">${ctx.t(f.servicePick)}</option>
-                ${SERVICES.map((service) => html`<option value="${service.title.es}">${ctx.t(service.title)}</option>`)}
+                ${SERVICES.map((service) => html`<option value="${service.title.es}" ${service.id === selected ? 'selected' : ''}>${ctx.t(service.title)}</option>`)}
               </select>
             </div>
             <div class="field">
@@ -66,6 +69,7 @@ export function renderContact(ctx: RenderContext) {
             </div>
 
             <button class="btn btn--primary btn--block" type="submit" data-magnetic>${ctx.t(f.submit)}</button>
+            <p class="field__hint t-muted">${ctx.t(UI.consent)} <a class="link" href="${PRIVACY_PATHS[ctx.locale]}">${ctx.t(UI.privacy)}</a>.</p>
             <p class="form__status" role="status" aria-live="polite" data-form-status></p>
           </form>
         </div>
