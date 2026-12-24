@@ -303,9 +303,11 @@
 :root:not([data-theme='light']) .icon--moon { display: none; }
 
 @media (min-width: 64em) {
-  .site-nav,
-  .site-header__cta {
+  .site-nav {
     display: block;
+  }
+  .site-header__cta {
+    display: inline-flex;
   }
   .site-header__menu {
     display: none;

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Check, Copy, Download, Menu, Moon, Sun, X, type IconNode } from 'lucide';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Download, Menu, Moon, Sun, X, type IconNode } from 'lucide';
 import { raw, type Raw } from './html';
 
 /**
@@ -7,6 +7,7 @@ import { raw, type Raw } from './html';
  */
 const ICONS = {
   'arrow-down': ArrowDown,
+  'arrow-right': ArrowRight,
   'arrow-up-right': ArrowUpRight,
   check: Check,
   copy: Copy,

@@ -1,6 +1,8 @@
 import { SERVICES } from '../../content';
 import type { RenderContext } from '../context';
 import { html } from '../html';
+import { icon } from '../icons';
+import { servicePath } from '../paths';
 import { sectionHead } from './section-head';
 
 export function renderServices(ctx: RenderContext) {
@@ -13,9 +15,9 @@ export function renderServices(ctx: RenderContext) {
             (service, i) => html`
               <li class="service" data-reveal="fade-up">
                 <span class="t-mono service__index">${String(i + 1).padStart(2, '0')}</span>
-                <h3 class="service__title t-h3">${ctx.t(service.title)}</h3>
+                <h3 class="service__title t-h3"><a class="service__link" href="${servicePath(service, ctx.locale)}">${ctx.t(service.title)}</a></h3>
                 <p class="service__body t-muted">${ctx.t(service.body)}</p>
-                <span class="t-mono service__tech">${service.tech}</span>
+                <span class="t-mono service__tech">${service.tech} ${icon('arrow-right')}</span>
               </li>`,
           )}
         </ol>

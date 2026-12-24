@@ -1,6 +1,6 @@
 import { PROFILE, SECTIONS, UI } from '../../content';
 import type { RenderContext } from '../context';
-import { html } from '../html';
+import { cx, html } from '../html';
 import { icon } from '../icons';
 
 export function renderHeader(ctx: RenderContext) {
@@ -8,14 +8,14 @@ export function renderHeader(ctx: RenderContext) {
   const langLabel = ctx.otherLocale.toUpperCase();
 
   const links = (className: string) =>
-    navLinks.map((section) => html`<li><a class="${className}" href="#${section.id}" data-nav-link>${ctx.t(section.nav)}</a></li>`);
+    navLinks.map((section) => html`<li><a class="${className}" href="${ctx.anchor(section.id)}" data-nav-link>${ctx.t(section.nav)}</a></li>`);
 
   return html`
     <a class="skip-link" href="#main">${ctx.t(UI.skipLink)}</a>
 
-    <header class="site-header" data-header>
+    <header class="${cx('site-header', !ctx.isHome && 'is-scrolled')}" data-header>
       <div class="site-header__bar glass glass--pill">
-        <a class="site-header__brand" href="#top" aria-label="${PROFILE.company.name}">
+        <a class="site-header__brand" href="${ctx.isHome ? '#top' : ctx.pathFor(ctx.locale)}" aria-label="${PROFILE.company.name}">
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="t-mono">${PROFILE.company.name}</span>
         </a>
@@ -25,12 +25,12 @@ export function renderHeader(ctx: RenderContext) {
         </nav>
 
         <div class="site-header__actions">
-          <a class="icon-btn t-mono" href="${ctx.pathFor(ctx.otherLocale)}" hreflang="${ctx.otherLocale}" lang="${ctx.otherLocale}"
+          <a class="icon-btn t-mono" href="${ctx.paths[ctx.otherLocale]}" hreflang="${ctx.otherLocale}" lang="${ctx.otherLocale}"
              aria-label="${ctx.t(UI.switchLanguage)}" data-lang-switch>${langLabel}</a>
           <button class="icon-btn" type="button" aria-label="${ctx.t(UI.themeToggle)}" data-theme-toggle>
             ${icon('sun', 'icon icon--sun')}${icon('moon', 'icon icon--moon')}
           </button>
-          <a class="btn btn--primary btn--sm site-header__cta" href="#contact" data-magnetic>${ctx.t(UI.hire)}</a>
+          <a class="btn btn--primary btn--sm site-header__cta" href="${ctx.anchor('contact')}" data-magnetic>${ctx.t(UI.hire)}</a>
           <button class="icon-btn site-header__menu" type="button" aria-label="${ctx.t(UI.openMenu)}"
                   aria-haspopup="dialog" aria-controls="mobile-menu" data-menu-open>
             ${icon('menu')}
@@ -49,7 +49,7 @@ export function renderHeader(ctx: RenderContext) {
             ${SECTIONS.map(
               (section, i) => html`
                 <li>
-                  <a class="mobile-menu__link" href="#${section.id}" data-menu-link>
+                  <a class="mobile-menu__link" href="${ctx.anchor(section.id)}" data-menu-link>
                     <span class="t-label">${String(i + 1).padStart(2, '0')}</span>
                     <span>${ctx.t(section.nav)}</span>
                   </a>

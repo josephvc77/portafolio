@@ -1,5 +1,7 @@
 import { EXPERIENCE } from './experience';
+import { POSTS } from './posts';
 import { PROJECTS } from './projects';
+import { SERVICES } from './services';
 import { techById } from './stack';
 
 export * from './types';
@@ -7,6 +9,7 @@ export * from './stack';
 export * from './profile';
 export * from './ui';
 export * from './services';
+export * from './posts';
 export { EXPERIENCE, PROJECTS };
 
 /**
@@ -29,6 +32,15 @@ export function validateContent(): void {
   for (const project of PROJECTS) {
     checkTech(`project ${project.id}`, project.tech);
     project.architecture?.forEach((layer) => checkTech(`project ${project.id}.architecture`, layer.tech));
+  }
+
+  const serviceIds = new Set(SERVICES.map((service) => service.id));
+  for (const service of SERVICES) {
+    checkTech(`service ${service.id}`, service.stack);
+    if (!projectIds.has(service.example)) errors.push(`service ${service.id}: unknown example "${service.example}"`);
+  }
+  for (const post of POSTS) {
+    if (!serviceIds.has(post.service)) errors.push(`post ${post.id}: unknown service "${post.service}"`);
   }
 
   if (errors.length) throw new Error(`Content validation failed:\n  ${errors.join('\n  ')}`);
